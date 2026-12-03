@@ -1,75 +1,41 @@
 
-# Вариант 29. Задача 2.
-# Найти количество квадратов на прямоугольнике
+# Даны положительные числа A, B, C.
+# На прямоугольнике размера A * B размещено максимально возможное
+# количество квадратов со стороной C (без наложений).
+# Найти количество квадратов.
+# Операции умножения и деления не использовать.
 
 while True:
     try:
-        A = float(input("Введите положительное число A: "))
-
-        if A <= 0:
-            print("Ошибка! Число должно быть больше 0")
-            continue
-
+        A = float(input("Введите число A: "))
+        B = float(input("Введите число B: "))
+        C = float(input("Введите число C: "))
+        assert A > 0 and B > 0 and C > 0
         break
-
     except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
+        print("Ошибка! Введите корректные числа.")
+    except AssertionError:
+        print("Ошибка! Все числа должны быть положительными.")
 
+count_A = 0
+length_A = A
 
-while True:
-    try:
-        B = float(input("Введите положительное число B: "))
+while length_A >= C:
+    length_A -= C
+    count_A += 1
 
-        if B <= 0:
-            print("Ошибка! Число должно быть больше 0")
-            continue
+count_B = 0
+length_B = B
 
-        break
+while length_B >= C:
+    length_B -= C
+    count_B += 1
 
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
+count = 0
+i = 0
 
+while i < count_A:
+    count += count_B
+    i += 1
 
-while True:
-    try:
-        C = float(input("Введите положительное число C: "))
-
-        if C <= 0:
-            print("Ошибка! Число должно быть больше 0")
-            continue
-
-        break
-
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
-
-
-# Находим количество квадратов вдоль стороны A
-count_a = 0
-remaining_a = A
-
-while remaining_a >= C:
-    remaining_a -= C
-    count_a += 1
-
-
-# Находим количество квадратов вдоль стороны B
-count_b = 0
-remaining_b = B
-
-while remaining_b >= C:
-    remaining_b -= C
-    count_b += 1
-
-
-# Считаем общее количество квадратов
-# Используем циклы вместо умножения
-total = 0
-
-for i in range(count_a):
-    for j in range(count_b):
-        total += 1
-
-
-# Выводим результат
-print("Количество квадратов:", total)
+print("Количество квадратов:", count)

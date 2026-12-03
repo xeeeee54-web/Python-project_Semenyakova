@@ -1,10 +1,20 @@
-1
-# Вариант 29. Задача 1.
-# Напечатать 40 любых символов
+# Составить функцию, которая напечатает сорок любых символов
 
-# Выводим 40 символов
-for i in range(40):
-    print("*", end="")
+def print_symbols(symbol):
+    print(symbol * 40)
 
-# Переходим на новую строку
-print()
+
+def check(prompt):
+    while True:
+        try:
+            symbol = input(prompt)
+            if len(symbol) != 1:
+                raise ValueError
+            return symbol
+        except ValueError:
+            print("Введите только один символ!")
+
+
+symbol = check("Введите любой символ: ")
+
+print_symbols(symbol)

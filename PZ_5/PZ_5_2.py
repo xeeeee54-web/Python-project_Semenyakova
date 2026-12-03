@@ -1,64 +1,31 @@
 
-# Вариант 29. Задача 2.
-# Обмен значениями двух переменных
+# Описать функцию Swap(X, Y), меняющую содержимое переменных X и Y.
 
-# Функция для обмена значениями
-def Swap(X, Y):
-    return Y, X
-
-
-
-while True:
-    try:
-        A = float(input("Введите число A: "))
-        break
-
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
+def swap(x, y):
+    temp = x
+    x = y
+    y = temp
+    return x, y
 
 
-
-while True:
-    try:
-        B = float(input("Введите число B: "))
-        break
-
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
+def check(prompt):
+    while True:
+        try:
+            return float(input(prompt).replace(",", "."))
+        except ValueError:
+            print("Введите числовое значение!")
 
 
+a = check("Введите A: ")
+b = check("Введите B: ")
+c = check("Введите C: ")
+d = check("Введите D: ")
 
-while True:
-    try:
-        C = float(input("Введите число C: "))
-        break
+a, b = swap(a, b)
+c, d = swap(c, d)
+b, c = swap(b, c)
 
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
-
-
-
-while True:
-    try:
-        D = float(input("Введите число D: "))
-        break
-
-    except ValueError:
-        print("Ошибка! Введите ЧИСЛО")
-
-
-# Меняем местами A и B
-A, B = Swap(A, B)
-
-# Меняем местами C и D
-C, D = Swap(C, D)
-
-# Меняем местами B и C
-B, C = Swap(B, C)
-
-
-print("Новые значения переменных:")
-print("A =", A)
-print("B =", B)
-print("C =", C)
-print("D =", D)
+print(f"A = {a}")
+print(f"B = {b}")
+print(f"C = {c}")
+print(f"D = {d}")
